@@ -1,0 +1,487 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Trophy, 
+  Users, 
+  Target, 
+  DollarSign, 
+  MessageCircle, 
+  Twitter, 
+  Instagram,
+  Map,
+  Star,
+  Gift,
+  Crown,
+  Gamepad2,
+  Wind
+} from 'lucide-react';
+
+const FortnitePortfolio = () => {
+  const [currentSection, setCurrentSection] = useState(0);
+  const [isChestOpen, setIsChestOpen] = useState(false);
+  const [gliderPosition, setGliderPosition] = useState({ x: 0, y: -100 });
+
+  const sections = [
+    { id: 'hero', title: 'Hero' },
+    { id: 'drop', title: 'Drop' },
+    { id: 'glider', title: 'Glider' },
+    { id: 'team', title: 'Squad' },
+    { id: 'ranking', title: 'Ranking' },
+    { id: 'stats', title: 'Stats' },
+    { id: 'contact', title: 'Contact' }
+  ];
+
+  // Glider animation effect
+  useEffect(() => {
+    if (currentSection === 2) {
+      const timer = setTimeout(() => {
+        setGliderPosition({ x: 300, y: 200 });
+      }, 500);
+      return () => clearTimeout(timer);
+    } else {
+      setGliderPosition({ x: 0, y: -100 });
+    }
+  }, [currentSection]);
+
+  const scrollToSection = (index) => {
+    setCurrentSection(index);
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0, x: 100 },
+    visible: { 
+      opacity: 1, 
+      x: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    },
+    exit: { 
+      opacity: 0, 
+      x: -100,
+      transition: { duration: 0.4 }
+    }
+  };
+
+  const HeroSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex flex-col items-center justify-center h-full text-center"
+    >
+      <motion.div
+        animate={{ 
+          rotate: [0, 10, -10, 0],
+          scale: [1, 1.1, 1] 
+        }}
+        transition={{ 
+          duration: 2,
+          repeat: Infinity,
+          repeatType: "reverse"
+        }}
+        className="mb-8"
+      >
+        <Crown size={120} className="text-yellow-400 mx-auto mb-4" />
+      </motion.div>
+      
+      <motion.h1 
+        className="text-6xl md:text-8xl font-black text-white mb-4 tracking-tight"
+        animate={{ 
+          textShadow: [
+            '0 0 10px #3b82f6',
+            '0 0 20px #8b5cf6',
+            '0 0 10px #3b82f6'
+          ]
+        }}
+        transition={{ duration: 2, repeat: Infinity }}
+      >
+        gxngas!
+      </motion.h1>
+      
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="text-xl text-blue-200 mb-8"
+      >
+        Competitive Player PT 🇵🇹
+      </motion.p>
+      
+      <motion.div
+        className="flex space-x-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+      >
+        {[...Array(5)].map((_, i) => (
+          <Star 
+            key={i} 
+            className="w-8 h-8 text-yellow-400 fill-yellow-400" 
+          />
+        ))}
+      </motion.div>
+    </motion.div>
+  );
+
+  const DropSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex flex-col items-center justify-center h-full"
+    >
+      <motion.div
+        whileHover={{ scale: 1.05 }}
+        className="relative rounded-3xl overflow-hidden shadow-2xl mb-6 border-4 border-green-400"
+      >
+        <div className="w-96 h-64 bg-gradient-to-br from-green-200 via-green-400 to-blue-500 relative">
+          {/* Simulação do mapa Ranger's Ruin baseado na primeira imagem */}
+          <div className="absolute inset-0 bg-cover bg-center" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3Cpattern id='water' x='0' y='0' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='10' cy='10' r='8' fill='%2306b6d4'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='300' fill='%2316a34a'/%3E%3Cpath d='M50,150 Q200,100 350,150 Q300,200 200,180 Q100,200 50,150' fill='%2306b6d4'/%3E%3Crect x='180' y='120' width='40' height='40' fill='%23a3a3a3' rx='5'/%3E%3Crect x='160' y='140' width='20' height='20' fill='%23525252' rx='3'/%3E%3Crect x='220' y='130' width='25' height='25' fill='%23525252' rx='3'/%3E%3Cpath d='M100,80 L120,60 L140,80 L120,100 Z' fill='%23facc15'/%3E%3Cpath d='M280,70 L300,50 L320,70 L300,90 Z' fill='%23facc15'/%3E%3Cpath d='M80,220 L100,200 L120,220 L100,240 Z' fill='%23facc15'/%3E%3Cpath d='M320,210 L340,190 L360,210 L340,230 Z' fill='%23facc15'/%3E%3Ctext x='200' y='50' text-anchor='middle' fill='white' font-size='20' font-weight='bold'%3ERANGER'S RUIN%3C/text%3E%3C/svg%3E")`
+          }}>
+          </div>
+        </div>
+      </motion.div>
+      
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="text-3xl font-bold text-white text-center mb-4"
+      >
+        Ranger's Ruin
+      </motion.h2>
+      
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7 }}
+        className="text-lg text-blue-200 text-center max-w-md"
+      >
+        O meu drop favorito! 🏞️
+      </motion.p>
+    </motion.div>
+  );
+
+  const GliderSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="relative h-full overflow-hidden"
+    >
+      <div className="flex flex-col items-center justify-center h-full">
+        <motion.div
+          whileHover={{ scale: 1.05 }}
+          className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-cyan-400"
+        >
+          <div className="w-96 h-64 bg-gradient-to-br from-green-200 via-green-400 to-blue-500 relative">
+            {/* Simulação do mapa com pontos vermelhos baseado na segunda imagem */}
+            <div className="absolute inset-0 bg-cover bg-center" style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3Cpattern id='water' x='0' y='0' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='10' cy='10' r='8' fill='%2306b6d4'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='300' fill='%2316a34a'/%3E%3Cpath d='M50,150 Q200,100 350,150 Q300,200 200,180 Q100,200 50,150' fill='%2306b6d4'/%3E%3Crect x='180' y='120' width='40' height='40' fill='%23a3a3a3' rx='5'/%3E%3Crect x='160' y='140' width='20' height='20' fill='%23525252' rx='3'/%3E%3Crect x='220' y='130' width='25' height='25' fill='%23525252' rx='3'/%3E%3Cpath d='M100,80 L120,60 L140,80 L120,100 Z' fill='%23facc15'/%3E%3Cpath d='M280,70 L300,50 L320,70 L300,90 Z' fill='%23facc15'/%3E%3Cpath d='M80,220 L100,200 L120,220 L100,240 Z' fill='%23facc15'/%3E%3Cpath d='M320,210 L340,190 L360,210 L340,230 Z' fill='%23facc15'/%3E%3C!-- Pontos vermelhos como na segunda imagem --%3E%3Ccircle cx='220' cy='100' r='8' fill='%23dc2626'/%3E%3Ccircle cx='230' cy='110' r='8' fill='%23dc2626'/%3E%3Ccircle cx='240' cy='120' r='8' fill='%23dc2626'/%3E%3Ccircle cx='250' cy='130' r='8' fill='%23dc2626'/%3E%3Ccircle cx='260' cy='140' r='8' fill='%23dc2626'/%3E%3Ccircle cx='270' cy='150' r='8' fill='%23dc2626'/%3E%3C/svg%3E")`
+            }}>
+            </div>
+            
+            {/* Glider animado */}
+            <motion.div
+              animate={gliderPosition}
+              transition={{ duration: 2, ease: "easeInOut" }}
+              className="absolute z-10"
+              style={{ left: gliderPosition.x, top: gliderPosition.y }}
+            >
+              <motion.div
+                animate={{ rotate: [0, 5, -5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+                className="text-4xl"
+              >
+                🪂
+              </motion.div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+
+  const TeamSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex flex-col items-center justify-center h-full"
+    >
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">My Squad</h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+        <motion.div
+          whileHover={{ scale: 1.05, y: -5 }}
+          className="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-6 text-center shadow-xl"
+        >
+          <Users size={50} className="text-white mx-auto mb-4" />
+          <h3 className="text-xl font-bold text-white mb-2">Duo Partner</h3>
+          <p className="text-2xl font-bold text-yellow-300">bero</p>
+          <p className="text-purple-100 mt-2">Build Master</p>
+        </motion.div>
+        
+        <motion.div
+          whileHover={{ scale: 1.05, y: -5 }}
+          className="bg-gradient-to-br from-gray-500 to-gray-700 rounded-2xl p-6 text-center shadow-xl opacity-60"
+        >
+          <Target size={50} className="text-white mx-auto mb-4" />
+          <h3 className="text-xl font-bold text-white mb-2">Trio</h3>
+          <p className="text-xl font-bold text-gray-300">Sem trio fixo</p>
+          <p className="text-gray-200 mt-2">À procura!</p>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+
+  const RankingSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex flex-col items-center justify-center h-full"
+    >
+      <Trophy size={80} className="text-yellow-400 mb-6" />
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">Power Ranking</h2>
+      
+      <motion.div
+        initial={{ width: 0 }}
+        animate={{ width: "76%" }}
+        transition={{ duration: 2, delay: 0.5 }}
+        className="bg-gradient-to-r from-green-400 via-yellow-400 to-red-500 h-8 rounded-full mb-4 relative overflow-hidden w-80"
+      >
+        <motion.div
+          animate={{ x: ['-100%', '100%'] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 bg-white/20 skew-x-12"
+        />
+      </motion.div>
+      
+      <div className="text-center">
+        <p className="text-6xl font-black text-yellow-400 mb-2">76 PR</p>
+        <p className="text-xl text-blue-200">Elite Elo</p>
+        <p className="text-lg text-green-400 mt-2">🔥 Top Player PT</p>
+      </div>
+    </motion.div>
+  );
+
+  const StatsSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex flex-col items-center justify-center h-full"
+    >
+      <motion.div
+        animate={{ 
+          rotate: [0, 10, -10, 0],
+          scale: [1, 1.1, 1] 
+        }}
+        transition={{ 
+          duration: 3,
+          repeat: Infinity,
+          repeatType: "reverse"
+        }}
+        className="mb-8"
+      >
+        <Gamepad2 size={100} className="text-purple-400 mx-auto" />
+      </motion.div>
+      
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">Stats</h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
+        <motion.div
+          whileHover={{ scale: 1.05, y: -5 }}
+          className="bg-gradient-to-br from-red-500 to-red-700 rounded-2xl p-6 text-center shadow-xl"
+        >
+          <DollarSign size={40} className="text-white mx-auto mb-3" />
+          <p className="text-3xl font-bold text-yellow-300">€0</p>
+          <p className="text-red-200">Total Earnings</p>
+        </motion.div>
+        
+        <motion.div
+          whileHover={{ scale: 1.05, y: -5 }}
+          className="bg-gradient-to-br from-gray-500 to-gray-700 rounded-2xl p-6 text-center shadow-xl"
+        >
+          <Trophy size={40} className="text-white mx-auto mb-3" />
+          <p className="text-3xl font-bold text-yellow-300">0</p>
+          <p className="text-gray-200">Tournament Wins</p>
+        </motion.div>
+        
+        <motion.div
+          whileHover={{ scale: 1.05, y: -5 }}
+          className="bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl p-6 text-center shadow-xl"
+        >
+          <Star size={40} className="text-white mx-auto mb-3" />
+          <p className="text-3xl font-bold text-yellow-300">Elite</p>
+          <p className="text-purple-200">Rank Status</p>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+
+  const ContactSection = () => (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="flex flex-col items-center justify-center h-full"
+    >
+      <motion.div
+        animate={{ 
+          rotate: [0, 5, -5, 0],
+          scale: [1, 1.05, 1] 
+        }}
+        transition={{ 
+          duration: 2,
+          repeat: Infinity,
+          repeatType: "reverse"
+        }}
+        className="mb-8"
+      >
+        <MessageCircle size={120} className="text-indigo-400 mx-auto" />
+      </motion.div>
+      
+      <h2 className="text-4xl font-bold text-white mb-8 text-center">Vamos jogar!</h2>
+      
+      <motion.div
+        whileHover={{ scale: 1.1, y: -10 }}
+        whileTap={{ scale: 0.95 }}
+        className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl p-12 text-center shadow-2xl cursor-pointer max-w-md border-4 border-indigo-300"
+      >
+        <motion.div
+          animate={{ 
+            rotate: [0, 10, -10, 0] 
+          }}
+          transition={{ 
+            duration: 2,
+            repeat: Infinity 
+          }}
+          className="text-8xl mb-6"
+        >
+          💬
+        </motion.div>
+        <p className="text-white font-black text-3xl mb-4">DISCORD</p>
+        <p className="text-2xl text-indigo-200 font-bold bg-white/20 rounded-xl py-3 px-6">
+          gongas0394
+        </p>
+      </motion.div>
+      
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+        className="text-blue-200 mt-8 text-center text-lg"
+      >
+        Add me para uns jogos! 🎮
+      </motion.p>
+    </motion.div>
+  );
+
+  const renderSection = () => {
+    switch (currentSection) {
+      case 0: return <HeroSection />;
+      case 1: return <DropSection />;
+      case 2: return <GliderSection />;
+      case 3: return <TeamSection />;
+      case 4: return <RankingSection />;
+      case 5: return <StatsSection />;
+      case 6: return <ContactSection />;
+      default: return <HeroSection />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 overflow-hidden">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 p-4">
+        <div className="flex justify-center space-x-2">
+          {sections.map((section, index) => (
+            <motion.button
+              key={section.id}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => scrollToSection(index)}
+              className={`px-4 py-2 rounded-full font-semibold transition-all duration-300 ${
+                currentSection === index
+                  ? 'bg-blue-600 text-white shadow-lg'
+                  : 'bg-white/20 text-blue-200 hover:bg-white/30'
+              }`}
+            >
+              <span className="hidden md:inline">{section.title}</span>
+              <span className="md:hidden">•</span>
+            </motion.button>
+          ))}
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-20 h-screen">
+        <AnimatePresence mode="wait">
+          <div key={currentSection} className="h-full px-4 md:px-8">
+            {renderSection()}
+          </div>
+        </AnimatePresence>
+      </main>
+
+      {/* Navigation Arrows */}
+      <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-4">
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setCurrentSection(Math.max(0, currentSection - 1))}
+          disabled={currentSection === 0}
+          className="bg-blue-600 text-white p-3 rounded-full shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          ←
+        </motion.button>
+        
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setCurrentSection(Math.min(sections.length - 1, currentSection + 1))}
+          disabled={currentSection === sections.length - 1}
+          className="bg-blue-600 text-white p-3 rounded-full shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          →
+        </motion.button>
+      </div>
+
+      {/* Floating elements for ambiance */}
+      <div className="fixed inset-0 pointer-events-none">
+        {[...Array(5)].map((_, i) => (
+          <motion.div
+            key={i}
+            animate={{
+              y: [0, -20, 0],
+              x: [0, 10, -10, 0],
+              rotate: [0, 360],
+            }}
+            transition={{
+              duration: 3 + i,
+              repeat: Infinity,
+              delay: i * 0.5,
+            }}
+            className="absolute text-2xl opacity-20"
+            style={{
+              left: `${20 + i * 15}%`,
+              top: `${30 + i * 10}%`,
+            }}
+          >
+            {['⚡', '💎', '🏆', '🎯', '🚀'][i]}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default FortnitePortfolio;
